@@ -5,6 +5,7 @@ namespace Splicewire\Beam\Exec\Data;
 use Closure;
 use Illuminate\Validation\Validator;
 use Schemastud\DataSchemas\Attributes\Description;
+use Schemastud\DataSchemas\Attributes\Title;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Splicewire\Beam\Data\BeamData;
 use Splicewire\Beam\Exec\Board\Lens\BoardLens;
@@ -21,7 +22,7 @@ use Splicewire\Beam\Exec\Ops\SwitchBoardLens;
  * request to CHOOSE an unknown lens, or a portfolio this host does not declare, is a 422. Accepting it would set a
  * cookie the next request silently ignores.
  */
-#[TypeScript]
+#[TypeScript, Title('Board lens choice')]
 class BoardLensChoiceData extends BeamData
 {
     public function __construct(

@@ -2,6 +2,7 @@
 
 namespace Splicewire\Beam\Exec\Data;
 
+use Schemastud\DataSchemas\Attributes\Title;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Splicewire\Beam\Data\BeamData;
@@ -16,7 +17,7 @@ use Splicewire\Beam\Exec\Ops\SwitchBoardLens;
  * `$banner` is non-null exactly when the source the cards read carries a watermark: always under Scenario and
  * Projection, never under Live or Truth.
  */
-#[TypeScript]
+#[TypeScript, Title('Board lens bar')]
 class BoardLensBarData extends BeamData
 {
     /**

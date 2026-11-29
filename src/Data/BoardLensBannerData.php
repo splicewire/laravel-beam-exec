@@ -2,6 +2,7 @@
 
 namespace Splicewire\Beam\Exec\Data;
 
+use Schemastud\DataSchemas\Attributes\Title;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Splicewire\Beam\Data\BeamData;
 use Splicewire\Beam\Exec\Board\BoardWatermark;
@@ -15,7 +16,7 @@ use Splicewire\Beam\Exec\Board\BoardWatermark;
  *
  * @see BoardLensBarData
  */
-#[TypeScript]
+#[TypeScript, Title('Board lens banner')]
 class BoardLensBannerData extends BeamData
 {
     public const SYNTHESIZED = 'synthesized';

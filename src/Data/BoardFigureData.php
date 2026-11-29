@@ -2,6 +2,7 @@
 
 namespace Splicewire\Beam\Exec\Data;
 
+use Schemastud\DataSchemas\Attributes\Title;
 use Schemastud\Frame\Attributes\Column;
 use Schemastud\Frame\Data\SummaryFigureData;
 use Spatie\LaravelData\Optional;
@@ -36,7 +37,7 @@ use Splicewire\Beam\Exec\Board\Figures;
  * them, because every card resource reads this one class. `id` is the row key, not a cell. The two watermark flags
  * are not columns: the watermark's leading row says the same thing in words on every page it marks.
  */
-#[TypeScript]
+#[TypeScript, Title('Board figure')]
 class BoardFigureData extends BeamData
 {
     /**
