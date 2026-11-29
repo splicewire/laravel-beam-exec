@@ -13,12 +13,7 @@ use Splicewire\Beam\Schema\IdentifierLabels;
  * through exec's scenario operations. Other packages keep their own.
  */
 const EXEC_IDENTIFIER_LABEL_RATCHET = [
-    // The debt every host already lists with this package as owner (APP-09b).
-    'Splicewire\Beam\Exec\Data\BoardFigureData',
-    'Splicewire\Beam\Exec\Data\BoardLensBannerData',
-    'Splicewire\Beam\Exec\Data\BoardLensBarData',
-    'Splicewire\Beam\Exec\Data\BoardLensChoiceData',
-    'Splicewire\Beam\Exec\Data\BoardLensOptionData',
+    // Empty: launch 291 (APP-09b) labelled the five Board* classes it listed.
 ];
 
 it('labels every class its operations make reachable, or lists it', function () {
