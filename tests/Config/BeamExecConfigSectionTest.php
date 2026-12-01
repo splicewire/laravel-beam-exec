@@ -102,3 +102,47 @@ it('declares every key Host-tier / Deploy-effect with a clean declarations walk'
     // carries no secret keys, so no misdeclaration finding (secret-open-to-operator / secret-in-list / …).
     expect(ConfigSectionDeclarations::findings(BeamExecSection::class))->toBe([]);
 });
+
+it('types the portfolio, plan and new-logo price keys honestly: null or their type, never junk', function () {
+    // cs13ex: these four were declared `mixed`, so the generated schema did not say what a host may set. The
+    // readers (BoardLensResolver) take a portfolio id or plan key as a non-empty string and the price as a float,
+    // with null as "not set" for each, so the declaration now says exactly that.
+    $schema = app(ConfigSectionSchema::class)->for(BeamExecSection::class);
+    $gate = app(AcceptanceGate::class);
+
+    $with = function (array $path, mixed $value): array {
+        $config = execDefaults();
+        $node = &$config;
+        foreach ($path as $segment) {
+            $node = &$node[$segment];
+        }
+        $node = $value;
+
+        return $config;
+    };
+
+    $strings = [
+        'scenario_portfolio' => ['scenario_portfolio'],
+        'projection.portfolio' => ['projection', 'portfolio'],
+        'projection.new_logo_plan' => ['projection', 'new_logo_plan'],
+    ];
+
+    foreach ($strings as $label => $path) {
+        expect($gate->accepts($with($path, null), $schema))->toBeTrue("{$label} accepts null");
+        expect($gate->accepts($with($path, 'growth'), $schema))->toBeTrue("{$label} accepts a string");
+
+        foreach (['int' => 42, 'float' => 1.5, 'list' => ['growth'], 'true' => true, 'false' => false] as $kind => $junk) {
+            expect($gate->accepts($with($path, $junk), $schema))->toBeFalse("{$label} refuses {$kind}");
+        }
+    }
+
+    // The price is a float. A JSON number covers both 99.0 and an int 99 (the reader casts with (float)), so an
+    // override written either way passes; text, lists and booleans do not.
+    $price = ['projection', 'new_logo_recurring_usd'];
+    foreach (['null' => null, '99.0' => 99.0, 'int 99' => 99, '0.0' => 0.0, '12.5' => 12.5] as $kind => $value) {
+        expect($gate->accepts($with($price, $value), $schema))->toBeTrue("projection.new_logo_recurring_usd accepts {$kind}");
+    }
+    foreach (['text' => 'ninety-nine', 'list' => [99.0], 'true' => true, 'false' => false] as $kind => $junk) {
+        expect($gate->accepts($with($price, $junk), $schema))->toBeFalse("projection.new_logo_recurring_usd refuses {$kind}");
+    }
+});

@@ -21,7 +21,7 @@ class BeamExecProjectionConfig extends Data
         #[Title('Horizon months'), Description('How many months after the anchor (the last closed month) the lens projects forward.'), ConfigKey(ceiling: ConfigTier::Host, effect: ConfigEffect::Deploy)]
         public int $horizon_months,
         #[Title('Portfolio'), Description('A beam-synthetic portfolio id whose churn and expansion rates win wherever it states them (a `projection:<id>` lens cookie names one per request); null takes the churn/expansion/growth rates below.'), ConfigKey(ceiling: ConfigTier::Host, effect: ConfigEffect::Deploy)]
-        public mixed $portfolio,
+        public ?string $portfolio,
         #[Title('Churn rate'), Description('The share of paying parties lost to churn each month, 0 to 1 (1.0 loses them all in the first month); which parties go is reproducible, so revenue follows them. Overridden by the portfolio\'s rate when one is named above.'), ConfigKey(ceiling: ConfigTier::Host, effect: ConfigEffect::Deploy)]
         public float $churn_rate,
         #[Title('Expansion rate'), Description('Monthly expansion of retained revenue as a fraction, -1 or more (negative contracts it). Overridden by the portfolio\'s rate when one is named above.'), ConfigKey(ceiling: ConfigTier::Host, effect: ConfigEffect::Deploy)]
@@ -31,9 +31,9 @@ class BeamExecProjectionConfig extends Data
         #[Title('Price changes'), Description('A schedule of list-price changes, each `[\'period\' => \'YYYY-MM\', \'rate\' => 0.10, \'plan\' => \'starter\']` (omit `plan` to apply to every plan). A change at or before the anchor is skipped, since the anchor\'s prices already carry it.'), ConfigKey(ceiling: ConfigTier::Host, effect: ConfigEffect::Deploy)]
         public array $price_changes,
         #[Title('New logo recurring USD'), Description('The starting monthly recurring a new party added by growth pays, before any price change in force is applied; null uses the baseline\'s average recurring revenue per paying party.'), ConfigKey(ceiling: ConfigTier::Host, effect: ConfigEffect::Deploy)]
-        public mixed $new_logo_recurring_usd,
+        public ?float $new_logo_recurring_usd,
         #[Title('New logo plan'), Description('The plan key a new party added by growth is placed on; null places it on no plan, so only an all-plan price change (one with no `plan`) reaches it.'), ConfigKey(ceiling: ConfigTier::Host, effect: ConfigEffect::Deploy)]
-        public mixed $new_logo_plan,
+        public ?string $new_logo_plan,
     ) {
     }
 }
