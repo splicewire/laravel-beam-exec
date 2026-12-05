@@ -354,7 +354,7 @@ It registers into:
 beam-ux registers the realm's dashboard (`exec-dashboard`) into `beam.particle.resources` itself, as it
 does for every realm.
 
-### Scenario particle storage — PROVISIONAL pending root d62cb04e
+### Scenario particle storage
 
 Stored scenarios use Synthetic's declared CentralParticleBacking resource; no dedicated portfolio
 table or migration stub remains. The existing scenario key and lens values do not change; the
@@ -362,10 +362,12 @@ store translates to a separate server-managed particle UUID. Existing Read/Previ
 operations retain their inputs and their entitlements. Exec supplies a default
 `synthetic.portfolios.manage` Gate mapping to BOTH `exec.view` and `exec.scenario.manage`;
 a host's explicit ability definition remains its own. Trusted internal store/registry reads
-preserve viewer and CLI behavior. No public generic CRUD is mounted.
+preserve viewer and CLI behavior. Frame serves the resource's reads at
+`/frame/resources/synthetic-portfolios` to a holder of `synthetic.portfolios.manage`; it is unlabelled,
+so never in navigation, and generic writes are refused.
 
-This read/mutation policy seam is PROVISIONAL under coord04:29/04:36 pending root d62cb04e;
-Exec and Synthetic land together only after the ruling. Published-table hosts (commerce-starter
+This read/mutation policy seam is settled: owner-review 18 closed at synthetic 20f8834546a0 and
+exec 0320728bfea5. Published-table hosts (commerce-starter
 and market-starter) must follow Synthetic's `docs/stored-portfolio-migration.md` lossless export,
 preflight, ability-checked import and verification before retiring their old table.
 

@@ -2,6 +2,7 @@
 
 namespace Splicewire\Beam\Exec\Concerns;
 
+use LogicException;
 use Rushing\DataFilters\DataFilterManager;
 use Rushing\Popcorn\Concerns\Chained;
 use Schemastud\Frame\Contracts\ResourceContextContributor;
@@ -133,6 +134,12 @@ trait WiresBoardCards
 
     private function cardResource(BoardCardDefinition $definition): ParticleResource
     {
+        // A card is framed because it is labelled; an unlabelled one would silently drop out of
+        // navigation, so refuse it at boot.
+        if ($definition->card->label === '') {
+            throw new LogicException("Board card [{$definition->resourceKey()}] needs a non-empty label: a card is framed by its label.");
+        }
+
         return new ParticleResource(
             key: $definition->resourceKey(),
             backing: new BoardCardBacking($definition->key()),
@@ -146,7 +153,6 @@ trait WiresBoardCards
             editable: false,
             // A figure has no page of its own: the card's page lists its figures, and that is the whole read.
             showable: false,
-            frame: true,
             summaryProvider: BoardCardSummaryProvider::class,
         );
     }

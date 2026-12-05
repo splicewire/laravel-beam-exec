@@ -33,6 +33,7 @@ use Splicewire\Beam\Exec\Tests\Support\InMemoryBoardSource;
 use Splicewire\Beam\Exec\Tests\Support\LeakyCard;
 use Splicewire\Beam\Exec\Tests\Support\PipelineCard;
 use Splicewire\Beam\Exec\Tests\Support\UndeclaredCard;
+use Splicewire\Beam\Exec\Tests\Support\UnlabelledCard;
 use Splicewire\Beam\Particle\ParticleResourceRegistry;
 
 /** Run the provider's card sweep again, as its `booted()` callback does for a card added after the boot link. */
@@ -107,6 +108,14 @@ it('draws a card a host adds after boot, once, through the booted() sweep', func
 
     expect(array_count_values($particles->keysForRealm('exec'))['exec-pipeline'] ?? 0)->toBe(1)
         ->and($particles->get('exec-pipeline')->navOrder)->toBe(5);
+});
+
+it('refuses at the sweep a card with an empty label, naming its resource', function () {
+    // herd-frame-convergence ticket 17: framing is a non-empty label, so an unlabelled card would leave the board
+    // section without a word. The sweep refuses it instead.
+    app(BoardCardRegistry::class)->add(UnlabelledCard::class);
+
+    expect(fn () => sweepBoardCards())->toThrow(LogicException::class, 'Board card [exec-unlabelled] needs a non-empty label');
 });
 
 it('lists a card\'s figures as its rows and draws the same figures as its dashboard summary', function () {

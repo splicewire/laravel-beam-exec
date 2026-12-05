@@ -65,6 +65,16 @@ final class EmptyCard implements BoardMetric
     }
 }
 
+/** Declares an empty label: a card is framed by its label, so the sweep must refuse it (ticket 17). */
+#[BoardCard(key: 'unlabelled', label: '')]
+final class UnlabelledCard implements BoardMetric
+{
+    public function measure(BoardSource $source): array
+    {
+        return [];
+    }
+}
+
 /** Reads around the source: the conformance test must catch it. */
 #[BoardCard(key: 'leaky', label: 'Leaky')]
 final class LeakyCard implements BoardMetric
