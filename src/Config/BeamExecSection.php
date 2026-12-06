@@ -21,7 +21,7 @@ use Splicewire\Beam\Enums\ConfigTier;
  * lens projects from at deploy/install time, not per-request behaviour (a lens cookie, not config, overrides a
  * reading for one request). None holds a credential.
  */
-#[ConfigRoot(root: 'beam.exec', title: 'Beam exec')]
+#[ConfigRoot(root: 'beam.exec', title: 'Beam exec', description: 'What the exec board shows: its metric cards, where its posture and risk signals come from, and the starting points of its Scenario and Projection lenses.')]
 class BeamExecSection extends ConfigSection
 {
     public function __construct(
